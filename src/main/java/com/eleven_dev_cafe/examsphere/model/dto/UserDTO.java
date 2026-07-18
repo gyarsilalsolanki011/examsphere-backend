@@ -35,8 +35,8 @@ public class UserDTO {
     @NotBlank(message = "Phone number is mandatory")
     private String phone;
 
-    private boolean enabled=true;
+    private boolean enabled;
 
     @Enumerated(EnumType.STRING)
-    private List<Role> roles = List.of(Role.USER);
+    private List<Role> roles;
 }

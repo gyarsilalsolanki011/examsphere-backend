@@ -20,15 +20,24 @@ public class AuthServiceImpl implements AuthService {
         this.userRepository.findByUsername(userDTO.getUsername())
                 .orElseThrow(() -> new DuplicateDataException("User already exists"));
 
-        User user = UserMapper.toEntity(userDTO);
-        this.userRepository.save(user);
+        try {
+            User user = UserMapper.toEntity(userDTO);
+            this.userRepository.save(user);
 
-        return new ApiResponseDTO<>(
-                true,
-                "User registered successfully",
-                UserMapper.toDTO(user)
+            return new ApiResponseDTO<>(
+                    true,
+                    "User registered successfully",
+                    UserMapper.toDTO(user)
 
-        );
+            );
+        } catch (Exception e) {
+            return new ApiResponseDTO<>(
+                    false,
+                    "Failed to register user",
+                    null
+            );
+        }
+
     }
 
     @Override

@@ -2,8 +2,11 @@ package com.eleven_dev_cafe.examsphere.mapper;
 
 import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
 import com.eleven_dev_cafe.examsphere.model.entity.User;
+import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.util.PasswordUtil;
 import org.springframework.stereotype.Component;
+
+import java.util.Collections;
 
 @Component
 public class UserMapper {
@@ -34,8 +37,7 @@ public class UserMapper {
                 .password(PasswordUtil.hashPassword(userDTO.getPassword()))
                 .email(userDTO.getEmail())
                 .phone(userDTO.getPhone())
-                .enabled(userDTO.isEnabled())
-                .roles(userDTO.getRoles())
+                .roles(Collections.singletonList(Role.USER))
                 .build();
     }
 }

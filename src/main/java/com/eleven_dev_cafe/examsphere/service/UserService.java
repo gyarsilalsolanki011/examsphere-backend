@@ -1,8 +1,8 @@
 package com.eleven_dev_cafe.examsphere.service;
 
-import org.springframework.stereotype.Service;
+import com.eleven_dev_cafe.examsphere.model.dto.ApiResponseDTO;
+import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
 
-@Service
 public interface UserService {
-
+    ApiResponseDTO<UserDTO> getUserById(Long userId);
 }
