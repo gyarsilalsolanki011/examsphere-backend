@@ -1,11 +1,10 @@
 package com.eleven_dev_cafe.examsphere;
 
+import com.eleven_dev_cafe.examsphere.exception.DuplicateDataException;
+import com.eleven_dev_cafe.examsphere.mapper.UserMapper;
 import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
-import com.eleven_dev_cafe.examsphere.model.entity.User;
 import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.repository.UserRepository;
-import com.eleven_dev_cafe.examsphere.service.AuthService;
-import com.eleven_dev_cafe.examsphere.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -17,7 +16,7 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class ExamsphereApplication implements CommandLineRunner {
 
-	private final AuthService authService;
+	private final UserRepository userRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(ExamsphereApplication.class, args);
@@ -27,17 +26,23 @@ public class ExamsphereApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		System.out.println("ExamSphere Application is running...");
 
-		UserDTO user = new UserDTO();
-		user.setUsername("admin");
-		user.setFirstName("Gsl");
-		user.setLastName("Admin");
-		user.setPassword("admin123");
-		user.setEmail("gsl@yahu.in");
-		user.setPhone("1234567890");
-		user.setRoles(Collections.singletonList(Role.USER));
+		UserDTO userDTO = new UserDTO();
+		userDTO.setUsername("admin-gsl");
+		userDTO.setFirstName("Gsl");
+		userDTO.setLastName("Kumar");
+		userDTO.setPassword("admin123");
+		userDTO.setEmail("gslkumar@admin.com");
+		userDTO.setPhone("1234567890");
+		userDTO.setRoles(Collections.singletonList(Role.ADMIN));
 
-		authService.registerUser(user);
-
-		System.out.println("Default user created: " + user.getUsername());
+		try{
+			if (userRepository.findByUsername(userDTO.getUsername()).isPresent()) {
+				throw new DuplicateDataException(userDTO.getUsername() + " already exists");
+			}
+			userRepository.save(UserMapper.toEntity(userDTO));
+			System.out.println("Default user created: " + userDTO.getUsername());
+		} catch (Exception e) {
+			System.out.println("Error creating default user: " + e.getMessage());
+		}
 	}
 }

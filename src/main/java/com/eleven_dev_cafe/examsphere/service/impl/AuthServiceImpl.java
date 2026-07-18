@@ -17,8 +17,9 @@ public class AuthServiceImpl implements AuthService {
     private final UserRepository userRepository;
     @Override
     public ApiResponseDTO<UserDTO> registerUser(UserDTO userDTO) {
-        this.userRepository.findByUsername(userDTO.getUsername())
-                .orElseThrow(() -> new DuplicateDataException("User already exists"));
+        if (userRepository.findByUsername(userDTO.getUsername()).isPresent()) {
+            throw new DuplicateDataException("User already exists");
+        }
 
         try {
             User user = UserMapper.toEntity(userDTO);

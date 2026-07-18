@@ -6,6 +6,7 @@ import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.util.PasswordUtil;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 
 @Component
@@ -37,7 +38,9 @@ public class UserMapper {
                 .password(PasswordUtil.hashPassword(userDTO.getPassword()))
                 .email(userDTO.getEmail())
                 .phone(userDTO.getPhone())
-                .roles(Collections.singletonList(Role.USER))
+                .roles(userDTO.getRoles() != null ? userDTO.getRoles() : Collections.singletonList(Role.USER))
+                .enabled(true)
+                .createdAt(LocalDateTime.now())
                 .build();
     }
 }
