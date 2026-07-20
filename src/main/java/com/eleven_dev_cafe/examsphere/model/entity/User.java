@@ -25,14 +25,14 @@ public class User {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
 
+    @NotBlank(message = "Password is mandatory")
+    private String password;
+
     @NotBlank(message = "First name is mandatory")
     private String firstName;
 
     @NotBlank(message = "Last name is mandatory")
     private String lastName;
-
-    @NotBlank(message = "Password is mandatory")
-    private String password;
 
     @NotBlank(message = "Email is mandatory")
     private String email;

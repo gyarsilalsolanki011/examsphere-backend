@@ -27,11 +27,11 @@ public class ExamsphereApplication implements CommandLineRunner {
 		System.out.println("ExamSphere Application is running...");
 
 		UserDTO userDTO = new UserDTO();
-		userDTO.setUsername("admin-gsl");
-		userDTO.setFirstName("Gsl");
-		userDTO.setLastName("Kumar");
-		userDTO.setPassword("admin123");
-		userDTO.setEmail("gslkumar@admin.com");
+		userDTO.setUsername("superadmin");
+		userDTO.setFirstName("Super");
+		userDTO.setLastName("Admin");
+		userDTO.setPassword("Super@123");
+		userDTO.setEmail("superadmin@examsphere.com");
 		userDTO.setPhone("1234567890");
 		userDTO.setRoles(Collections.singletonList(Role.ADMIN));
 

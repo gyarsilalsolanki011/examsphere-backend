@@ -17,8 +17,8 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
 
     @Override
-    public ApiResponseDTO<UserDTO> getUserById(Long userId) {
-        User user = userRepository.findById(userId)
+    public ApiResponseDTO<UserDTO> getUserByUsername(String username) {
+        User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResourceNotExistException("User not found"));
 
         UserDTO userDTO = UserMapper.toDTO(user);
