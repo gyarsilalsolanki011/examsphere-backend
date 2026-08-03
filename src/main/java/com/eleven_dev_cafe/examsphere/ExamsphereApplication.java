@@ -33,7 +33,7 @@ public class ExamsphereApplication implements CommandLineRunner {
 		userDTO.setPassword("Super@123");
 		userDTO.setEmail("superadmin@examsphere.com");
 		userDTO.setPhone("1234567890");
-		userDTO.setRoles(Collections.singletonList(Role.ADMIN));
+		userDTO.setRoles(Collections.singletonList(Role.SUPER_ADMIN));
 
 		try{
 			if (userRepository.findByUsername(userDTO.getUsername()).isPresent()) {
