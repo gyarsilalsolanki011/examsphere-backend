@@ -20,14 +20,13 @@ public class UserDTO {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
 
+    private String password;
+
     @NotBlank(message = "First name is mandatory")
     private String firstName;
 
     @NotBlank(message = "Last name is mandatory")
     private String lastName;
-
-    @NotBlank(message = "Password is mandatory")
-    private String password;
 
     @NotBlank(message = "Email is mandatory")
     private String email;
@@ -35,8 +34,6 @@ public class UserDTO {
     @NotBlank(message = "Phone number is mandatory")
     private String phone;
 
-    private boolean enabled=true;
-
     @Enumerated(EnumType.STRING)
-    private List<Role> roles = List.of(Role.USER);
+    private List<Role> roles;
 }

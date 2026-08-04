@@ -1,8 +1,11 @@
 package com.eleven_dev_cafe.examsphere;
 
-import com.eleven_dev_cafe.examsphere.model.entity.User;
+import com.eleven_dev_cafe.examsphere.exception.DuplicateDataException;
+import com.eleven_dev_cafe.examsphere.mapper.UserMapper;
+import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
 import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.repository.UserRepository;
+import com.eleven_dev_cafe.examsphere.util.PasswordUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -24,16 +27,23 @@ public class ExamsphereApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		System.out.println("ExamSphere Application is running...");
 
-		User user = new User();
-		user.setUsername("admin");
-		user.setFirstName("Gsl");
-		user.setLastName("Admin");
-		user.setPassword("admin123");
-		user.setEmail("gsl@yahu.in");
-		user.setPhone("1234567890");
-		user.setRoles(Collections.singletonList(Role.USER));
-		userRepository.save(user);
+		UserDTO userDTO = new UserDTO();
+		userDTO.setUsername("superadmin");
+		userDTO.setFirstName("Super");
+		userDTO.setLastName("Admin");
+		userDTO.setPassword("Super@123");
+		userDTO.setEmail("superadmin@examsphere.com");
+		userDTO.setPhone("1234567890");
+		userDTO.setRoles(Collections.singletonList(Role.SUPER_ADMIN));
 
-		System.out.println("Default user created: " + user.getUsername());
+		try{
+			if (userRepository.findByUsername(userDTO.getUsername()).isPresent()) {
+				throw new DuplicateDataException(userDTO.getUsername() + " already exists");
+			}
+			userRepository.save(UserMapper.toEntity(userDTO));
+			System.out.println("Default user created: " + userDTO.getUsername());
+		} catch (Exception e) {
+			System.out.println("Error creating default user: " + e.getMessage());
+		}
 	}
 }

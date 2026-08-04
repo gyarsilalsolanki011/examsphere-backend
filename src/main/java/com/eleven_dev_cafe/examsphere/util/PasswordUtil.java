@@ -1,11 +1,14 @@
 package com.eleven_dev_cafe.examsphere.util;
 
-import org.springframework.stereotype.Component;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
-@Component
 public class PasswordUtil {
+    private static final BCryptPasswordEncoder ENCODER = new BCryptPasswordEncoder();
     public static String hashPassword(String password) {
-        // Implement your password hashing logic here (e.g., using BCrypt)
-        return password; // Placeholder, replace with actual hashing
+        return ENCODER.encode(password);
+    }
+
+    public static boolean matches(String rawPassword, String encodedPassword) {
+        return !ENCODER.matches(rawPassword, encodedPassword);
     }
 }

@@ -1,8 +1,10 @@
 package com.eleven_dev_cafe.examsphere.service;
 
-import org.springframework.stereotype.Service;
+import com.eleven_dev_cafe.examsphere.model.dto.ApiResponseDTO;
+import com.eleven_dev_cafe.examsphere.model.dto.UserResponseDTO;
 
-@Service
+import java.security.Principal;
+
 public interface UserService {
-
+    ApiResponseDTO<UserResponseDTO> getUserByUsername(Principal principal);
 }

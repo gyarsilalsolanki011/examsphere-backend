@@ -17,7 +17,7 @@ import java.util.List;
 @NoArgsConstructor
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "userId", nullable = false)
     private Long id;
 
@@ -25,14 +25,14 @@ public class User {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
 
+    @NotBlank(message = "Password is mandatory")
+    private String password;
+
     @NotBlank(message = "First name is mandatory")
     private String firstName;
 
     @NotBlank(message = "Last name is mandatory")
     private String lastName;
-
-    @NotBlank(message = "Password is mandatory")
-    private String password;
 
     @NotBlank(message = "Email is mandatory")
     private String email;
@@ -45,5 +45,5 @@ public class User {
     @Enumerated(EnumType.STRING)
     private List<Role> roles;
 
-    private LocalDateTime createdAt=LocalDateTime.now();
+    private LocalDateTime createdAt;
 }
