@@ -1,10 +1,10 @@
 package com.eleven_dev_cafe.examsphere.mapper;
 
 import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
+import com.eleven_dev_cafe.examsphere.model.dto.UserResponseDTO;
 import com.eleven_dev_cafe.examsphere.model.entity.User;
 import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.util.PasswordUtil;
-import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
@@ -21,8 +21,6 @@ public class UserMapper {
                 .password(PasswordUtil.hashPassword(user.getPassword()))
                 .email(user.getEmail())
                 .phone(user.getPhone())
-                .enabled(user.isEnabled())
-                .roles(user.getRoles())
                 .build();
     }
 
@@ -40,6 +38,21 @@ public class UserMapper {
                 .roles(userDTO.getRoles() != null ? userDTO.getRoles() : Collections.singletonList(Role.USER))
                 .enabled(true)
                 .createdAt(LocalDateTime.now())
+                .build();
+    }
+
+    public static UserResponseDTO toResponseDTO(User user) {
+        if (user == null) {
+            return null;
+        }
+        return UserResponseDTO.builder()
+                .username(user.getUsername())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .enabled(user.isEnabled())
+                .roles(user.getRoles())
                 .build();
     }
 }

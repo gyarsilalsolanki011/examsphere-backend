@@ -5,6 +5,7 @@ import com.eleven_dev_cafe.examsphere.mapper.UserMapper;
 import com.eleven_dev_cafe.examsphere.model.dto.UserDTO;
 import com.eleven_dev_cafe.examsphere.model.enums.Role;
 import com.eleven_dev_cafe.examsphere.repository.UserRepository;
+import com.eleven_dev_cafe.examsphere.util.PasswordUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;

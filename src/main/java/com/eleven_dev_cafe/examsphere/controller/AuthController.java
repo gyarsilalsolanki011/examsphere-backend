@@ -15,11 +15,11 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    public ApiResponseDTO<UserDTO> register(@RequestBody UserDTO userDTO) {
+    public ApiResponseDTO<String> register(@RequestBody UserDTO userDTO) {
         return authService.registerUser(userDTO);
     }
     @PostMapping("/login")
-    public ApiResponseDTO<UserDTO> login(@RequestBody ApiRequestDTO<String> request) {
+    public ApiResponseDTO<String> login(@RequestBody ApiRequestDTO<String> request) {
         return authService.loginUser(request.getFirstData(), request.getSecondData());
     }
 }
