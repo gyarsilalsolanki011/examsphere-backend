@@ -18,6 +18,7 @@ public class AuthController {
     public ApiResponseDTO<String> register(@RequestBody UserDTO userDTO) {
         return authService.registerUser(userDTO);
     }
+
     @PostMapping("/login")
     public ApiResponseDTO<String> login(@RequestBody ApiRequestDTO<String> request) {
         return authService.loginUser(request.getFirstData(), request.getSecondData());
